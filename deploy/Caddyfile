@@ -1,0 +1,17 @@
+# Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+# Replace seismic.example.com with your real domain or a free DuckDNS subdomain
+# (e.g. myseismic.duckdns.org) that points at this server's IP.
+#
+# Caddy fetches and renews the TLS cert automatically — nothing else to do.
+
+seismic.example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:5200
+}
+
+# --- No domain? ---
+# Let's Encrypt cannot issue a cert for a bare IP. Options:
+#   1. Get a free subdomain at https://www.duckdns.org and point it at the IP (recommended).
+#   2. For a desktop Unity client you can skip HTTPS entirely: remove Caddy, set the
+#      service to ASPNETCORE_URLS=http://0.0.0.0:5200, open port 5200, and use http:// in the client.
+#      (WebGL clients require HTTPS, so option 1 is needed there.)

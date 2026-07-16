@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Seismic.Api/Seismic.Api.csproj" />
+  <Project Path="Seismic.Core/Seismic.Core.csproj" />
+</Solution>
